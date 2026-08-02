@@ -6,35 +6,45 @@ const Reservation = () => {
 
   const [reservation, setReservations] = useState([])
 
-  useEffect(() => {
+  const fetchReservation = async () => {
 
-    const fetchReservation = async () => {
+    try {
 
-      try {
+      const response = await axios.get(
+        backendUrl + "/api/reservations/get"
+      );
 
-        const response = await axios.get(
-          backendUrl + '/api/reservations/get'
-        )
-
-        console.log('Reservation API Response:', response.data)
-
-        if (response.data.success) {
-
-          setReservations(response.data.reservation)
-
-        }
-
-      } catch (error) {
-
-        console.log('Reservation API Error:', error)
-
+      if (response.data.success) {
+        setReservations(response.data.reservation);
       }
 
+    } catch (error) {
+      console.log(error);
     }
 
-    fetchReservation()
+  };
 
-  }, [])
+  const deleteReservation = async (id) => {
+
+    try {
+
+      const response = await axios.delete(
+        backendUrl + "/api/reservations/delete/" + id
+      );
+
+      alert(response.data.message);
+
+      fetchReservation();
+
+    } catch (error) {
+      console.log(error);
+    }
+
+  };
+
+  useEffect(() => {
+    fetchReservation();
+  }, []);
 
 
   return (
@@ -117,7 +127,7 @@ const Reservation = () => {
 
               ) : (
 
-                reservation.map((res, index ) => (
+                reservation.map((res, index) => (
 
                   <tr
                     key={res._id}
@@ -155,7 +165,8 @@ const Reservation = () => {
                     <td className='p-3'>
 
                       <button
-                        className='bg-red-500 text-white px-3 py-1 rounded'
+                        onClick={() => deleteReservation(res._id)}
+                        className="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-700"
                       >
                         Delete
                       </button>

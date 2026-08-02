@@ -81,7 +81,9 @@ const handleSubmit = async (e) => {
   }
 };
 
+
   useEffect(() => {
+    console.log("ID from URL =", id);
 
     const fetchRoomDetails = async () => {
 
@@ -90,6 +92,7 @@ const handleSubmit = async (e) => {
         const response = await axios.get(
           `${backendUrl}/api/hotel/rooms/${id}`
         );
+        console.log("Response =", response.data);
 
         if (response.data.hotel) {
           setRoom(response.data.hotel);
@@ -110,9 +113,6 @@ const handleSubmit = async (e) => {
 
   }, [id]);
 
-  // const room = roomData.find((room) => {
-  //   return room.id === parseInt(id)
-  // })
 
   if (!room) {
     return <h2>Loading...</h2>;
@@ -161,30 +161,6 @@ const handleSubmit = async (e) => {
       {/* Right side */}
       <div className='bg-white p-6 mt-18 rounded-lg shadow-md'>
         <h2 className='text-2xl font-bold mb-4'>Book Your Stay</h2>
-        {/* <form className='space-y-4'>
-           <input type='email' name='' placeholder='Email' className='w-full border border-b-gray-300 p-3 rounded-lg' />
-
-
-          <input type='text' name='' placeholder='Phone Number' className='w-full border border-b-gray-300 p-3 rounded-lg' />
-          <div>
-            <label htmlFor="date" className='font-bold'>Check-In</label>
-            <input type='date' name='' id='' className='w-full border border-b-gray-300 p-3 rounded-lg' />
-          </div>
-          <div>
-            <label htmlFor="" className='font-bold'>Check-Out</label>
-            <input type='date' name='' id='' className='w-full border border-b-gray-300 p-3 rounded-lg' />
-          </div>
-          <div>
-            <label htmlFor='' className='font-bold'>Number of Guests</label>
-            <select name='' id='' className='w-full p-3 mb-3 border rounded-lg focus:ring focus:ring-blue-300'>
-              {[...Array(3).keys().map((i) => (
-                <option key={i + 1} value={i + 1}>{i + 1} Guest(s)</option>
-              ))]}
-            </select>
-          </div>
-          <button type='submit' className='w-full bg-lime-400 text-white p-3 rounded-lg hover:bg-lime-300 transition '>Book Now</button>
-        </form> */}
-
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Name */}

@@ -1,3 +1,4 @@
+import dotenv from "dotenv";
 import express from "express";
 import cors from "cors";
 import 'dotenv/config'
@@ -8,6 +9,7 @@ import reservationRoute from "./routes/reservationRoute.js"
 import userRouter from "./routes/userRoute.js";
 
 const app = express();
+dotenv.config();
 
 const port = process.env.PORT || 4000;
 
@@ -30,13 +32,3 @@ app.listen(port, () => {
   console.log(`Server started on port ${port}`);
 });
 
-// app.use((req, res) => {
-//   res.status(404).json({
-//     success: false,
-//     message: "Route not found"
-//   });
-// });
-
-app.get("/favicon.ico", (req, res) => {
-  res.status(204).end();
-});

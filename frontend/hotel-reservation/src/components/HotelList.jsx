@@ -27,9 +27,12 @@ const HotelList = () => {
         <div className='grid grid-cols-2 gap-10'>
           {
             rooms && rooms.length > 0 ? (
-              rooms.map((room, index) =>{
+              rooms.map((room, index) =>{ 
+
                 const {_id, image, name, price } = room;
                 
+                 console.log("Room ID =", _id);
+  
                 return (
                   <div key={index} className='bg-white shadow rounded-lg overflow-hidden'>
                   <Link to={`/room/${_id}`}>
